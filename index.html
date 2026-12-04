@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>스트레스 리포트 · 서강의 세포들</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="mode-paged">
+
+
+<div class="bubbles" aria-hidden="true">
+  
+  <span class="bubble" style="--s:90px;--x:6%;--d:26s;--delay:0s;--drift:30px"></span>
+  
+  <span class="bubble" style="--s:44px;--x:16%;--d:19s;--delay:-6s;--drift:-20px"></span>
+  
+  <span class="bubble" style="--s:130px;--x:27%;--d:32s;--delay:-14s;--drift:40px"></span>
+  
+  <span class="bubble" style="--s:28px;--x:38%;--d:15s;--delay:-3s;--drift:14px"></span>
+  
+  <span class="bubble" style="--s:70px;--x:49%;--d:24s;--delay:-18s;--drift:-26px"></span>
+  
+  <span class="bubble" style="--s:36px;--x:58%;--d:17s;--delay:-9s;--drift:18px"></span>
+  
+  <span class="bubble" style="--s:110px;--x:68%;--d:30s;--delay:-4s;--drift:-34px"></span>
+  
+  <span class="bubble" style="--s:52px;--x:78%;--d:21s;--delay:-12s;--drift:22px"></span>
+  
+  <span class="bubble" style="--s:24px;--x:86%;--d:14s;--delay:-7s;--drift:-12px"></span>
+  
+  <span class="bubble" style="--s:84px;--x:93%;--d:27s;--delay:-20s;--drift:-24px"></span>
+  
+  <span class="bubble" style="--s:60px;--x:33%;--d:23s;--delay:-16s;--drift:26px"></span>
+  
+  <span class="bubble" style="--s:32px;--x:72%;--d:16s;--delay:-1s;--drift:-16px"></span>
+  
+</div>
+
+
+<section class="screen screen--intro" id="screen-intro" aria-labelledby="intro-title">
+  <div class="screen-body">
+    <div class="intro">
+      <p class="team"><span class="team-dot"></span>서강의 세포들 팀</p>
+      <h1 id="intro-title">생활습관으로 알아보는<br><span class="grad-text">나의 스트레스 리포트</span></h1>
+      <p class="lede">몇 가지 질문에 편하게 답해 주시면, 스트레스 고위험 가능성과 나의 생활습관 유형,
+        그리고 작은 변화로 달라질 수 있는 점을 함께 살펴봐 드릴게요.</p>
+      <ul class="intro-facts">
+        <li>LightGBM · K-prototypes · 로지스틱 회귀 모델로 분석해요.</li>
+        <li><strong>질병관리청 지역사회건강조사</strong> 기반 데이터를 사용합니다.</li>
+        <li><strong>5단계</strong> · 21문항 · 약 3분이면 충분해요.</li>
+        <li>응답은 서버와 브라우저 어디에도 저장하지 않아요.</li>
+        <li>설문 기반 모델의 예측값이며, 의학적 진단이 아니에요.</li>
+      </ul>
+      
+    </div>
+  </div>
+  <div class="screen-foot">
+    <button type="button" class="btn btn-wide" id="start" >시작해 볼까요?</button>
+  </div>
+</section>
+
+
+<section class="screen screen--nick" id="screen-nick" aria-labelledby="nick-title">
+  <div class="screen-body">
+    <div class="nick">
+      <div class="nick-icon" aria-hidden="true">👋</div>
+      <h2 id="nick-title">반가워요!<br>어떻게 불러 드릴까요?</h2>
+      <p class="lede">리포트에서 불러 드릴 이름이에요. 별명도 좋아요.<br>닉네임은 이 화면에서만 쓰이고 저장되지 않아요.</p>
+      <label class="nick-field">
+        <span class="sr-only">닉네임</span>
+        <input type="text" id="nickname" maxlength="12" autocomplete="off" placeholder="예: 행복한 세포">
+      </label>
+      <p class="form-error" id="nick-error" hidden></p>
+    </div>
+  </div>
+  <div class="screen-foot">
+    <div class="nav">
+      <button type="button" class="btn btn-ghost" id="nick-prev">이전</button>
+      <button type="button" class="btn" id="nick-next">설문 시작</button>
+    </div>
+  </div>
+</section>
+
+
+<form id="survey" novalidate >
+  
+  <section class="screen step" id="step-0" data-step="0" aria-labelledby="step-title-0">
+    <div class="step-top">
+      <div class="step-meta">
+        <span class="step-count">STEP 1 <span class="of">/ 5</span></span>
+        <span class="step-answered"><span class="js-answered">0</span> / 21 답변 완료</span>
+      </div>
+      <div class="step-bar" aria-hidden="true"><span style="width: 20.0%"></span></div>
+    </div>
+    <div class="screen-body">
+      <p class="step-hello"><span class="js-nick">회원</span>님, 천천히 시작해 볼게요 🌱</p>
+      <h2 class="step-title" id="step-title-0">수면 · 신체활동</h2>
+      <p class="step-sub">요즘 잠은 잘 자는지, 몸은 얼마나 움직이는지 알려 주세요.</p>
+      
+      <div class="q" data-var="mtc_01z1" data-label="수면시간" id="q-mtc_01z1">
+        <label class="q-text" for="in-mtc_01z1">하루에 보통 몇 시간 주무세요?</label>
+        
+        <div class="num">
+          <input type="number" id="in-mtc_01z1" name="mtc_01z1" min="0" max="20" step="1"
+                 inputmode="numeric" placeholder="7">
+          <span class="unit">시간</span>
+        </div>
+        
+        <p class="q-help">시간 단위 숫자로 적어 주세요. (예: 7)</p>
+        <p class="q-error" hidden></p>
+      </div>
+      
+      <div class="q" data-var="phb_01z1" data-label="걷기 일수" id="q-phb_01z1">
+        <label class="q-text" >최근 일주일 동안 한 번에 10분 이상 걸은 날은 며칠이었나요?</label>
+        
+        <div class="chips chips--days" role="radiogroup" aria-label="최근 일주일 동안 한 번에 10분 이상 걸은 날은 며칠이었나요?">
+          
+          <label class="chip">
+            <input type="radio" name="phb_01z1" value="0">
+            <span>0일</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="phb_01z1" value="1">
+            <span>1일</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="phb_01z1" value="2">
+            <span>2일</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="phb_01z1" value="3">
+            <span>3일</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="phb_01z1" value="4">
+            <span>4일</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="phb_01z1" value="5">
+            <span>5일</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="phb_01z1" value="6">
+            <span>6일</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="phb_01z1" value="7">
+            <span>7일</span>
+          </label>
+          
+        </div>
+        
+        
+        <p class="q-error" hidden></p>
+      </div>
+      
+      <div class="q" data-var="pha_04z1" data-label="격렬 활동 일수" id="q-pha_04z1">
+        <label class="q-text" >최근 일주일 동안 격렬한 신체활동을 한 날은 며칠이었나요?</label>
+        
+        <div class="chips chips--days" role="radiogroup" aria-label="최근 일주일 동안 격렬한 신체활동을 한 날은 며칠이었나요?">
+          
+          <label class="chip">
+            <input type="radio" name="pha_04z1" value="0">
+            <span>0일</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_04z1" value="1">
+            <span>1일</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_04z1" value="2">
+            <span>2일</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_04z1" value="3">
+            <span>3일</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_04z1" value="4">
+            <span>4일</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_04z1" value="5">
+            <span>5일</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_04z1" value="6">
+            <span>6일</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_04z1" value="7">
+            <span>7일</span>
+          </label>
+          
+        </div>
+        
+        
+        <p class="q-error" hidden></p>
+      </div>
+      
+      <div class="q" data-var="pha_07z1" data-label="중강도 활동 일수" id="q-pha_07z1">
+        <label class="q-text" >최근 일주일 동안 중간 강도의 신체활동을 한 날은 며칠이었나요?</label>
+        
+        <div class="chips chips--days" role="radiogroup" aria-label="최근 일주일 동안 중간 강도의 신체활동을 한 날은 며칠이었나요?">
+          
+          <label class="chip">
+            <input type="radio" name="pha_07z1" value="0">
+            <span>0일</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_07z1" value="1">
+            <span>1일</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_07z1" value="2">
+            <span>2일</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_07z1" value="3">
+            <span>3일</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_07z1" value="4">
+            <span>4일</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_07z1" value="5">
+            <span>5일</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_07z1" value="6">
+            <span>6일</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_07z1" value="7">
+            <span>7일</span>
+          </label>
+          
+        </div>
+        
+        
+        <p class="q-error" hidden></p>
+      </div>
+      
+    </div>
+    <div class="screen-foot">
+      <p class="form-error js-step-error" hidden></p>
+      <div class="nav">
+        <button type="button" class="btn btn-ghost js-prev">이전</button>
+        
+        <button type="button" class="btn js-next">다음</button>
+        
+      </div>
+    </div>
+  </section>
+  
+  <section class="screen step" id="step-1" data-step="1" aria-labelledby="step-title-1">
+    <div class="step-top">
+      <div class="step-meta">
+        <span class="step-count">STEP 2 <span class="of">/ 5</span></span>
+        <span class="step-answered"><span class="js-answered">0</span> / 21 답변 완료</span>
+      </div>
+      <div class="step-bar" aria-hidden="true"><span style="width: 40.0%"></span></div>
+    </div>
+    <div class="screen-body">
+      <p class="step-hello"><span class="js-nick">회원</span>님, 잘하고 있어요 🫧</p>
+      <h2 class="step-title" id="step-title-1">흡연 · 음주 · 식사</h2>
+      <p class="step-sub">평소 식사와 기호 습관을 편하게 골라 주세요.</p>
+      
+      <div class="q" data-var="sma_03z2" data-label="현재 흡연" id="q-sma_03z2">
+        <label class="q-text" >지금 담배를 피우고 계신가요?</label>
+        
+        <div class="chips " role="radiogroup" aria-label="지금 담배를 피우고 계신가요?">
+          
+          <label class="chip">
+            <input type="radio" name="sma_03z2" value="1">
+            <span>피워요</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="sma_03z2" value="2">
+            <span>안 피워요</span>
+          </label>
+          
+        </div>
+        
+        
+        <p class="q-error" hidden></p>
+      </div>
+      
+      <div class="q" data-var="smd_02z3" data-label="금연 시도" id="q-smd_02z3">
+        <label class="q-text" >금연을 시도해 본 적이 있나요?</label>
+        
+        <div class="chips " role="radiogroup" aria-label="금연을 시도해 본 적이 있나요?">
+          
+          <label class="chip">
+            <input type="radio" name="smd_02z3" value="1">
+            <span>있어요</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="smd_02z3" value="2">
+            <span>없어요</span>
+          </label>
+          
+        </div>
+        
+        <p class="q-help">담배를 피우지 않는다면 ‘없어요’로 자동 선택돼요.</p>
+        <p class="q-error" hidden></p>
+      </div>
+      
+      <div class="q" data-var="drb_01z2" data-label="음주 빈도" id="q-drb_01z2">
+        <label class="q-text" >술은 얼마나 자주 드세요?</label>
+        
+        <div class="chips " role="radiogroup" aria-label="술은 얼마나 자주 드세요?">
+          
+          <label class="chip">
+            <input type="radio" name="drb_01z2" value="1">
+            <span>월 1회 미만 · 안 마셔요</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="drb_01z2" value="2">
+            <span>월 1회</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="drb_01z2" value="3">
+            <span>월 2~4회</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="drb_01z2" value="4">
+            <span>주 2~3회</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="drb_01z2" value="5">
+            <span>주 4회 이상</span>
+          </label>
+          
+        </div>
+        
+        
+        <p class="q-error" hidden></p>
+      </div>
+      
+      <div class="q" data-var="nua_01z2" data-label="아침 식사" id="q-nua_01z2">
+        <label class="q-text" >아침 식사는 일주일에 몇 번 정도 하세요?</label>
+        
+        <div class="chips " role="radiogroup" aria-label="아침 식사는 일주일에 몇 번 정도 하세요?">
+          
+          <label class="chip">
+            <input type="radio" name="nua_01z2" value="1">
+            <span>주 5~7회</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="nua_01z2" value="2">
+            <span>주 3~4회</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="nua_01z2" value="3">
+            <span>주 1~2회</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="nua_01z2" value="4">
+            <span>거의 안 먹어요</span>
+          </label>
+          
+        </div>
+        
+        
+        <p class="q-error" hidden></p>
+      </div>
+      
+    </div>
+    <div class="screen-foot">
+      <p class="form-error js-step-error" hidden></p>
+      <div class="nav">
+        <button type="button" class="btn btn-ghost js-prev">이전</button>
+        
+        <button type="button" class="btn js-next">다음</button>
+        
+      </div>
+    </div>
+  </section>
+  
+  <section class="screen step" id="step-2" data-step="2" aria-labelledby="step-title-2">
+    <div class="step-top">
+      <div class="step-meta">
+        <span class="step-count">STEP 3 <span class="of">/ 5</span></span>
+        <span class="step-answered"><span class="js-answered">0</span> / 21 답변 완료</span>
+      </div>
+      <div class="step-bar" aria-hidden="true"><span style="width: 60.0%"></span></div>
+    </div>
+    <div class="screen-body">
+      <p class="step-hello"><span class="js-nick">회원</span>님, 잘하고 있어요 🫧</p>
+      <h2 class="step-title" id="step-title-2">여가 · 스마트폰</h2>
+      <p class="step-sub">쉬는 시간을 어떻게 보내는지 궁금해요.</p>
+      
+      <div class="q" data-var="pha_12z1" data-label="주중 여가 좌식" id="q-pha_12z1">
+        <label class="q-text" >평일 여가 시간에 앉아서 보내는 시간은 하루 평균 얼마나 되나요?</label>
+        
+        <div class="chips " role="radiogroup" aria-label="평일 여가 시간에 앉아서 보내는 시간은 하루 평균 얼마나 되나요?">
+          
+          <label class="chip">
+            <input type="radio" name="pha_12z1" value="1">
+            <span>1시간 미만</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_12z1" value="2">
+            <span>1~2시간</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_12z1" value="3">
+            <span>2~3시간</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_12z1" value="4">
+            <span>3~4시간</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_12z1" value="5">
+            <span>4시간 이상</span>
+          </label>
+          
+        </div>
+        
+        
+        <p class="q-error" hidden></p>
+      </div>
+      
+      <div class="q" data-var="pha_13z1" data-label="주말 여가 좌식" id="q-pha_13z1">
+        <label class="q-text" >주말 여가 시간에 앉아서 보내는 시간은 하루 평균 얼마나 되나요?</label>
+        
+        <div class="chips " role="radiogroup" aria-label="주말 여가 시간에 앉아서 보내는 시간은 하루 평균 얼마나 되나요?">
+          
+          <label class="chip">
+            <input type="radio" name="pha_13z1" value="1">
+            <span>1시간 미만</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_13z1" value="2">
+            <span>1~2시간</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_13z1" value="3">
+            <span>2~3시간</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_13z1" value="4">
+            <span>3~4시간</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="pha_13z1" value="5">
+            <span>4시간 이상</span>
+          </label>
+          
+        </div>
+        
+        
+        <p class="q-error" hidden></p>
+      </div>
+      
+      <div class="q" data-var="mtg_01z1" data-label="스마트폰 과사용 일상지장" id="q-mtg_01z1">
+        <label class="q-text" >스마트폰을 너무 많이 써서 일상에 지장이 생긴 적이 얼마나 자주 있나요?</label>
+        
+        <div class="chips " role="radiogroup" aria-label="스마트폰을 너무 많이 써서 일상에 지장이 생긴 적이 얼마나 자주 있나요?">
+          
+          <label class="chip">
+            <input type="radio" name="mtg_01z1" value="1">
+            <span>전혀 없어요 (또는 안 써요)</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="mtg_01z1" value="2">
+            <span>한 달에 1번 미만</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="mtg_01z1" value="3">
+            <span>한 달에 1번 정도</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="mtg_01z1" value="4">
+            <span>일주일에 1번 정도</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="mtg_01z1" value="5">
+            <span>거의 매일</span>
+          </label>
+          
+        </div>
+        
+        
+        <p class="q-error" hidden></p>
+      </div>
+      
+      <div class="q" data-var="mtg_02z1" data-label="스마트폰 과사용 지적" id="q-mtg_02z1">
+        <label class="q-text" >주변에서 스마트폰을 너무 많이 쓴다는 말을 듣나요?</label>
+        
+        <div class="chips " role="radiogroup" aria-label="주변에서 스마트폰을 너무 많이 쓴다는 말을 듣나요?">
+          
+          <label class="chip">
+            <input type="radio" name="mtg_02z1" value="1">
+            <span>전혀 아니에요</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="mtg_02z1" value="2">
+            <span>거의 아니에요</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="mtg_02z1" value="3">
+            <span>대체로 그래요</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="mtg_02z1" value="4">
+            <span>항상 그래요</span>
+          </label>
+          
+        </div>
+        
+        
+        <p class="q-error" hidden></p>
+      </div>
+      
+    </div>
+    <div class="screen-foot">
+      <p class="form-error js-step-error" hidden></p>
+      <div class="nav">
+        <button type="button" class="btn btn-ghost js-prev">이전</button>
+        
+        <button type="button" class="btn js-next">다음</button>
+        
+      </div>
+    </div>
+  </section>
+  
+  <section class="screen step" id="step-3" data-step="3" aria-labelledby="step-title-3">
+    <div class="step-top">
+      <div class="step-meta">
+        <span class="step-count">STEP 4 <span class="of">/ 5</span></span>
+        <span class="step-answered"><span class="js-answered">0</span> / 21 답변 완료</span>
+      </div>
+      <div class="step-bar" aria-hidden="true"><span style="width: 80.0%"></span></div>
+    </div>
+    <div class="screen-body">
+      <p class="step-hello"><span class="js-nick">회원</span>님, 잘하고 있어요 🫧</p>
+      <h2 class="step-title" id="step-title-3">사회활동 · 생활</h2>
+      <p class="step-sub">사람들과 함께하는 활동과 생활 습관이에요.</p>
+      
+      <div class="q" data-var="enb_04z1" data-label="종교활동" id="q-enb_04z1">
+        <label class="q-text" >종교활동에 참여하고 있나요?</label>
+        
+        <div class="chips " role="radiogroup" aria-label="종교활동에 참여하고 있나요?">
+          
+          <label class="chip">
+            <input type="radio" name="enb_04z1" value="1">
+            <span>참여해요</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="enb_04z1" value="2">
+            <span>안 해요</span>
+          </label>
+          
+        </div>
+        
+        
+        <p class="q-error" hidden></p>
+      </div>
+      
+      <div class="q" data-var="enb_05z1" data-label="친목활동" id="q-enb_05z1">
+        <label class="q-text" >친목활동(동호회·모임 등)에 참여하고 있나요?</label>
+        
+        <div class="chips " role="radiogroup" aria-label="친목활동(동호회·모임 등)에 참여하고 있나요?">
+          
+          <label class="chip">
+            <input type="radio" name="enb_05z1" value="1">
+            <span>참여해요</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="enb_05z1" value="2">
+            <span>안 해요</span>
+          </label>
+          
+        </div>
+        
+        
+        <p class="q-error" hidden></p>
+      </div>
+      
+      <div class="q" data-var="enb_06z1" data-label="여가·레저활동" id="q-enb_06z1">
+        <label class="q-text" >여가·레저활동에 참여하고 있나요?</label>
+        
+        <div class="chips " role="radiogroup" aria-label="여가·레저활동에 참여하고 있나요?">
+          
+          <label class="chip">
+            <input type="radio" name="enb_06z1" value="1">
+            <span>참여해요</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="enb_06z1" value="2">
+            <span>안 해요</span>
+          </label>
+          
+        </div>
+        
+        
+        <p class="q-error" hidden></p>
+      </div>
+      
+      <div class="q" data-var="enb_07z1" data-label="자선활동" id="q-enb_07z1">
+        <label class="q-text" >자선활동에 참여하고 있나요?</label>
+        
+        <div class="chips " role="radiogroup" aria-label="자선활동에 참여하고 있나요?">
+          
+          <label class="chip">
+            <input type="radio" name="enb_07z1" value="1">
+            <span>참여해요</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="enb_07z1" value="2">
+            <span>안 해요</span>
+          </label>
+          
+        </div>
+        
+        
+        <p class="q-error" hidden></p>
+      </div>
+      
+      <div class="q" data-var="hwa_04z1" data-label="손씻기" id="q-hwa_04z1">
+        <label class="q-text" >평소 손은 얼마나 자주 씻는 편이에요?</label>
+        
+        <div class="chips " role="radiogroup" aria-label="평소 손은 얼마나 자주 씻는 편이에요?">
+          
+          <label class="chip">
+            <input type="radio" name="hwa_04z1" value="1">
+            <span>항상</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="hwa_04z1" value="2">
+            <span>자주</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="hwa_04z1" value="3">
+            <span>가끔</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="hwa_04z1" value="4">
+            <span>거의 안 씻어요</span>
+          </label>
+          
+        </div>
+        
+        
+        <p class="q-error" hidden></p>
+      </div>
+      
+      <div class="q" data-var="obb_01z1" data-label="체중조절 시도" id="q-obb_01z1">
+        <label class="q-text" >체중을 조절하려고 노력해 본 적이 있나요?</label>
+        
+        <div class="chips " role="radiogroup" aria-label="체중을 조절하려고 노력해 본 적이 있나요?">
+          
+          <label class="chip">
+            <input type="radio" name="obb_01z1" value="1">
+            <span>있어요</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="obb_01z1" value="2">
+            <span>없어요</span>
+          </label>
+          
+        </div>
+        
+        
+        <p class="q-error" hidden></p>
+      </div>
+      
+    </div>
+    <div class="screen-foot">
+      <p class="form-error js-step-error" hidden></p>
+      <div class="nav">
+        <button type="button" class="btn btn-ghost js-prev">이전</button>
+        
+        <button type="button" class="btn js-next">다음</button>
+        
+      </div>
+    </div>
+  </section>
+  
+  <section class="screen step" id="step-4" data-step="4" aria-labelledby="step-title-4">
+    <div class="step-top">
+      <div class="step-meta">
+        <span class="step-count">STEP 5 <span class="of">/ 5</span></span>
+        <span class="step-answered"><span class="js-answered">0</span> / 21 답변 완료</span>
+      </div>
+      <div class="step-bar" aria-hidden="true"><span style="width: 100.0%"></span></div>
+    </div>
+    <div class="screen-body">
+      <p class="step-hello"><span class="js-nick">회원</span>님, 거의 다 왔어요 ✨</p>
+      <h2 class="step-title" id="step-title-4">자기인지</h2>
+      <p class="step-sub">마지막 단계예요! 지금의 나를 떠올리며 답해 주세요.</p>
+      
+      <div class="q" data-var="qoa_01z1" data-label="주관적 건강수준" id="q-qoa_01z1">
+        <label class="q-text" >요즘 내 건강은 어떻다고 느끼세요?</label>
+        
+        <div class="chips " role="radiogroup" aria-label="요즘 내 건강은 어떻다고 느끼세요?">
+          
+          <label class="chip">
+            <input type="radio" name="qoa_01z1" value="1">
+            <span>매우 좋아요</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="qoa_01z1" value="2">
+            <span>좋아요</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="qoa_01z1" value="3">
+            <span>보통이에요</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="qoa_01z1" value="4">
+            <span>나빠요</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="qoa_01z1" value="5">
+            <span>매우 나빠요</span>
+          </label>
+          
+        </div>
+        
+        
+        <p class="q-error" hidden></p>
+      </div>
+      
+      <div class="q" data-var="soa_01z1" data-label="경제활동 여부" id="q-soa_01z1">
+        <label class="q-text" >지금 일(경제활동)을 하고 계신가요?</label>
+        
+        <div class="chips " role="radiogroup" aria-label="지금 일(경제활동)을 하고 계신가요?">
+          
+          <label class="chip">
+            <input type="radio" name="soa_01z1" value="1">
+            <span>하고 있어요</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="soa_01z1" value="2">
+            <span>안 하고 있어요</span>
+          </label>
+          
+        </div>
+        
+        
+        <p class="q-error" hidden></p>
+      </div>
+      
+      <div class="q" data-var="sod_02z1" data-label="혼인상태" id="q-sod_02z1">
+        <label class="q-text" >혼인 상태를 알려 주세요.</label>
+        
+        <div class="chips " role="radiogroup" aria-label="혼인 상태를 알려 주세요.">
+          
+          <label class="chip">
+            <input type="radio" name="sod_02z1" value="1">
+            <span>배우자와 함께 살아요</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="sod_02z1" value="2">
+            <span>배우자가 있지만 따로 살아요</span>
+          </label>
+          
+          <label class="chip">
+            <input type="radio" name="sod_02z1" value="3">
+            <span>배우자가 없어요</span>
+          </label>
+          
+        </div>
+        
+        
+        <p class="q-error" hidden></p>
+      </div>
+      
+    </div>
+    <div class="screen-foot">
+      <p class="form-error js-step-error" hidden></p>
+      <div class="nav">
+        <button type="button" class="btn btn-ghost js-prev">이전</button>
+        
+        <button type="submit" class="btn js-submit">리포트 보기</button>
+        
+      </div>
+    </div>
+  </section>
+  
+</form>
+
+
+<div id="report" class="report" hidden>
+  <div class="report-bar">
+    <div class="wrap report-bar-inner">
+      <span class="team small"><span class="team-dot"></span>서강의 세포들</span>
+      <div class="report-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="edit">응답 수정</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="restart">처음부터</button>
+      </div>
+    </div>
+  </div>
+  <main class="wrap">
+    <section id="result" class="result" aria-live="polite"></section>
+  </main>
+</div>
+
+<div class="loading" id="loading" hidden>
+  <div class="loading-bubbles"><span></span><span></span><span></span></div>
+  <p>리포트를 만들고 있어요…</p>
+</div>
+<script src="assets/model-data.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
