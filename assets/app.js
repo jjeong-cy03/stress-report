@@ -203,7 +203,7 @@
     const [t1x, t1y] = [cx + (r - 13) * Math.cos(Math.PI * (1 - thr)), cy - (r - 13) * Math.sin(Math.PI * (1 - thr))];
     const [t2x, t2y] = [cx + (r + 13) * Math.cos(Math.PI * (1 - thr)), cy - (r + 13) * Math.sin(Math.PI * (1 - thr))];
     const [lx, ly] = [cx + (r + 34) * Math.cos(Math.PI * (1 - thr)), cy - (r + 30) * Math.sin(Math.PI * (1 - thr))];
-    return `<svg class="gauge-svg" viewBox="0 0 260 160" role="img" aria-label="스트레스 고위험 예측 확률 ${pct(p)}">
+    return `<svg class="gauge-svg" viewBox="0 0 260 160" role="img" aria-label="내가 고위험군에 속할 확률 ${pct(p)}">
       <defs><linearGradient id="gg" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="236" y2="0">
         <stop offset="0" stop-color="#5fbf9c"/><stop offset=".45" stop-color="#f1bf73"/><stop offset="1" stop-color="#e5846f"/></linearGradient></defs>
       <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="rgba(120,140,160,.14)" stroke-width="20" stroke-linecap="round"/>
@@ -211,7 +211,7 @@
       <line x1="${t1x.toFixed(1)}" y1="${t1y.toFixed(1)}" x2="${t2x.toFixed(1)}" y2="${t2y.toFixed(1)}" stroke="#2d3a45" stroke-width="2.5" stroke-linecap="round"/>
       <text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" class="gauge-cap">기준</text>
       <text x="${cx}" y="${cy - 10}" text-anchor="middle" class="gauge-num">${pct(p)}</text>
-      <text x="${cx}" y="${cy + 16}" text-anchor="middle" class="gauge-cap">고위험 예측 확률</text>
+      <text x="${cx}" y="${cy + 16}" text-anchor="middle" class="gauge-cap">내가 고위험군에 속할 확률</text>
     </svg>`;
   }
 
@@ -227,7 +227,7 @@
         <div class="predict-text">
           <span class="badge ${P.is_high_risk ? 'risk' : 'ok'}">${esc(P.label)}</span>
           <p class="predict-msg">${msg}</p>
-          <p class="thr-line">판정 기준 ${pct(P.threshold)} (질병관리청 데이터 기준)</p>
+          <p class="thr-line">판정 기준 ${pct(P.threshold)} (질병관리청 데이터로 학습한 모델 기준)</p>
         </div>
       </div>
     </article>`;
